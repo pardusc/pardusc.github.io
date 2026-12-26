@@ -1,0 +1,26 @@
+{% extends "base.html" %} {% block scripts %}
+<script>
+    (function () {
+      var locale = {{ (i18n_page_locale | default("", true)) | tojson }};
+      if (!locale) {
+        locale = /(?:^|\/)en(?:\/|$)/.test(location.pathname) ? "en" : "tr";
+      }
+      var base = new URL({{ base_url | tojson }}, location);
+      var indexUrl = new URL(
+        "search/search_index." + locale + ".json",
+        base
+      ).href;
+      var open = XMLHttpRequest.prototype.open;
+      XMLHttpRequest.prototype.open = function (method, url) {
+        var args = Array.prototype.slice.call(arguments);
+        if (
+          typeof url === "string" &&
+          /(?:^|\/)search\/search_index\.json(?:[?#]|$)/.test(url)
+        ) {
+          args[1] = indexUrl;
+        }
+        return open.apply(this, args);
+      };
+    })();
+</script>
+{{ super() }} {% endblock %}

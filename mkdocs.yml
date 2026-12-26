@@ -9,6 +9,9 @@ repo_url: https://github.com/pardusc/pardusc.github.io
 repo_name: pardusc/pardusc.github.io
 edit_uri: ""
 
+hooks:
+  - hooks/search_locale.py
+
 nav:
   - Ana Sayfa: index.md
   - Pardus KDE:
@@ -23,6 +26,7 @@ nav:
 
 theme:
   name: material
+  custom_dir: overrides
   language: tr
   font: false
   palette:
