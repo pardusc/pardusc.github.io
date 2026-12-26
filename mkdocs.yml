@@ -1,16 +1,17 @@
 # yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
 
-site_name: Pardus Community
+site_name: Pardus Topluluk
 site_url: https://pardusc.github.io/
 site_description: Pardus Gönüllü Topluluğu'nun Pardus KDE masaüstü bileşenlerine genel bakış ve proje belgeleri.
 site_author: Pardus Gönüllü Topluluğu
-copyright: Pardus Community · GPL-3.0
-repo_url: https://github.com/pardusc/pardusc.github.io
-repo_name: pardusc/pardusc.github.io
+copyright: Pardus Topluluk · GPL-3.0
 edit_uri: ""
 
 hooks:
   - hooks/search_locale.py
+
+extra:
+  header_label: Topluluk
 
 nav:
   - Ana Sayfa: index.md
@@ -29,6 +30,8 @@ theme:
   custom_dir: overrides
   language: tr
   font: false
+  logo: assets/img-header-logo-white.svg
+  favicon: assets/img-header-logo.svg
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -61,7 +64,11 @@ plugins:
         - locale: en
           name: English
           build: true
+          site_name: Pardus Community
+          extra:
+            header_label: Community
           site_description: Overview and project documentation for the Pardus KDE desktop components by the Pardus volunteer community.
+          copyright: Pardus Community · GPL-3.0
           nav_translations:
             Ana Sayfa: Home
             Pardus KDE: Pardus KDE
@@ -85,6 +92,9 @@ plugins:
                   icon: material/weather-sunny
                   name: Switch to light mode
   - search
+
+extra_css:
+  - stylesheets/extra.css
 
 markdown_extensions:
   - admonition
