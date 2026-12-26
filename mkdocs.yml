@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
+
+site_name: Pardus Community
+site_url: https://pardusc.github.io/
+site_description: Pardus Gönüllü Topluluğu'nun Pardus KDE masaüstü bileşenlerine genel bakış ve proje belgeleri.
+site_author: Pardus Gönüllü Topluluğu
+copyright: Pardus Community · GPL-3.0
+repo_url: https://github.com/pardusc/pardusc.github.io
+repo_name: pardusc/pardusc.github.io
+edit_uri: ""
+
+nav:
+  - Ana Sayfa: index.md
+  - Pardus KDE:
+      - Genel Bakış: pardus-kde/index.md
+  - Projeler:
+      - pardus-kde-desktop: projeler/pardus-kde-desktop.md
+      - pardus-kde-settings: projeler/pardus-kde-settings.md
+      - pardus-plasma-welcome: projeler/pardus-plasma-welcome.md
+      - pardus-calamares-settings: projeler/pardus-calamares-settings.md
+      - pardus-calamares-modules: projeler/pardus-calamares-modules.md
+  - Katkı: katkida-bulunma.md
+
+theme:
+  name: material
+  language: tr
+  font: false
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Koyu temaya geç
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Açık temaya geç
+  features:
+    - content.code.copy
+    - navigation.footer
+
+plugins:
+  - i18n:
+      docs_structure: suffix
+      reconfigure_material: true
+      reconfigure_search: true
+      languages:
+        - locale: tr
+          name: Türkçe
+          default: true
+          build: true
+        - locale: en
+          name: English
+          build: true
+          site_description: Overview and project documentation for the Pardus KDE desktop components by the Pardus volunteer community.
+          nav_translations:
+            Ana Sayfa: Home
+            Pardus KDE: Pardus KDE
+            Genel Bakış: Overview
+            Projeler: Projects
+            Katkı: Contributing
+          theme:
+            palette:
+              - media: "(prefers-color-scheme: light)"
+                scheme: default
+                primary: teal
+                accent: amber
+                toggle:
+                  icon: material/weather-night
+                  name: Switch to dark mode
+              - media: "(prefers-color-scheme: dark)"
+                scheme: slate
+                primary: teal
+                accent: amber
+                toggle:
+                  icon: material/weather-sunny
+                  name: Switch to light mode
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
